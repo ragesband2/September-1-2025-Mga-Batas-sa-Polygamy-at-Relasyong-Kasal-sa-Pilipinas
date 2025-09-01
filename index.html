@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy & Relationship Laws in Philippines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f8f9ff;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .issue-row {
+            transition: all 0.3s ease;
+        }
+
+        .issue-row.clicked {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { filter: hue-rotate(0deg) saturate(1); box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+            25% { filter: hue-rotate(90deg) saturate(1.2); box-shadow: 0 0 15px rgba(118, 75, 162, 0.7); }
+            50% { filter: hue-rotate(180deg) saturate(1.4); box-shadow: 0 0 25px rgba(255, 105, 180, 0.8); }
+            75% { filter: hue-rotate(270deg) saturate(1.2); box-shadow: 0 0 15px rgba(50, 205, 50, 0.7); }
+            100% { filter: hue-rotate(360deg) saturate(1); box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+        }
+
+        .image-container {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #444;
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .advice-quote {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            padding: 20px;
+            border-radius: 10px;
+            font-style: italic;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .advice-quote::before {
+            content: '"';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Mga Batas sa Polygamy at Relasyong Kasal sa Pilipinas</h1>
+            <p class="subtitle">Isang Detalyadong Gabay sa Legalidad at Emosyonal na Kaligtasan</p>
+        </header>
+
+        <div class="table-container">
+            <h2 class="section-title">📌 PANGUNAHING ISSUES</h2>
+            <table id="issuesTable">
+                <thead>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Legal Status</th>
+                        <th>Parusa</th>
+                        <th>Risk Factors</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="issue-row" data-issue="polygamy">
+                        <td><strong>Polygamy</strong></td>
+                        <td>Illegal (Art. 349, RPC)</td>
+                        <td>6-12 taon na pagkakakulong</td>
+                        <td>Ikukulong, emosyonal na pinsala</td>
+                    </tr>
+                    <tr class="issue-row" data-issue="adultery">
+                        <td><strong>Adultery</strong></td>
+                        <td>Illegal</td>
+                        <td>2 taon, 4 buwan, 1 araw – 6 taon</td>
+                        <td>Maaaring ikukulong kahit isang beses</td>
+                    </tr>
+                    <tr class="issue-row" data-issue="concubinage">
+                        <td><strong>Concubinage</strong></td>
+                        <td>Illegal</td>
+                        <td>6 buwan – 4 taon + destierro</td>
+                        <td>Hindi madaling ikukulong kung walang ebidensya</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="polygamyImage" class="image-container">
+            <img src="https://picsum.photos/seed/polygamy/600/400.jpg" alt="Polygamy Illustration" />
+            <p>Ilustrasyon ng polygamous relationship setup</p>
+        </div>
+
+        <div id="adulteryImage" class="image-container">
+            <img src="https://picsum.photos/seed/adultery/600/400.jpg" alt="Adultery Illustration" />
+            <p>Ilustrasyon ng sitwasyon ng adultery</p>
+        </div>
+
+        <div id="concubinageImage" class="image-container">
+            <img src="https://picsum.photos/seed/concubinage/600/400.jpg" alt="Concubinage Illustration" />
+            <p>Ilustrasyon ng concubinage scenario</p>
+        </div>
+
+        <div class="info-card">
+            <h2 class="section-title">⚠️ MGA RISKO NG POLYGAMY/CONCUBINAGE</h2>
+            <ul>
+                <li><strong>Ikukulong ka:</strong> Kapag may legal na asawa na magde-demanda</li>
+                <li><strong>Masakit na pinsala:</strong> Kapag nasira ang "polygamous setup"</li>
+                <li><strong>Hindi garantisado ang tapat na pagmamahal:</strong> Sa maraming tao</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h2 class="section-title">💡 TAMA O MALI?</h2>
+            <ul>
+                <li>✅ <strong>Malinaw na hindi legal ang polygamy.</strong></li>
+                <li>❌ <strong>Hindi tama na gumamit ng polygamy para "makamove on."</strong> Ito ay pagtakas sa sakit, hindi solusyon.</li>
+            </ul>
+        </div>
+
+        <div class="info-card">
+            <h2 class="section-title">🔍 SOLUSYON: LEGAL AT EMOTIONAL NA LUNAS</h2>
+            <ol>
+                <li><strong>Legal Safety:</strong>
+                    <ul>
+                        <li>Kumuha ng Annulment/Legal Separation bago pumasok sa bagong relasyon</li>
+                        <li>Huwag pumasok sa polygamy – ito ay hindi ligtas</li>
+                    </ul>
+                </li>
+                <li><strong>Emotional Healing:</strong>
+                    <ul>
+                        <li>Mag-therapy para sa trauma sa nakaraan</li>
+                        <li>Mag-isa muna – ang "purol utak" ay sign ng burnout</li>
+                    </ul>
+                </li>
+                <li><strong>Healthy Relationships:</strong>
+                    <ul>
+                        <li>Pumili ng "Live-in Setup" (hindi kasal) kung gusto mo ng multiple partners</li>
+                        <li>Mag-usap nang bukas tungkol sa takot na maging "third wheel", gustong maging "numero uno", o pangangailangan ng space</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="advice-quote">
+            <p>"Ang tunay na 'move on' ay hindi paghahanap ng 'bagong ex.' Ito ay pagharap sa trauma at pagmamahal sa sarili nang higit pa sa sinuman. Ang polygamy ay hindi sagot – ito ay pagtakas sa takot na maging mag-isa."</p>
+        </div>
+
+        <div class="info-card">
+            <h2 class="section-title">🌟 FINAL NOTE</h2>
+            <p>Ang 'safe' ay nasa sarili mo. Huwag ikaw ang magpatawag ng "kahihiyan" sa sarili mo. Kung handa ka na sa tunay na pagbabago, humingi ng tulong sa abogado at therapist. Nandito ako para suportahan ka nang walang paghuhusga.</p>
+        </div>
+
+        <footer>
+            <p>Suportadong Proyekto | Walang Paghuhusga | Tulong sa Legal at Emosyonal na Kalusugan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Audio synthesis setup
+        const synth = window.speechSynthesis;
+
+        // Function to speak text with AI voice
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set up voice properties for more natural sound
+                utterance.rate = 0.9; // Slightly slower for better understanding
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+                
+                // Try to get a female voice (common for Filipino)
+                const voices = synth.getVoices();
+                const filipinoVoice = voices.find(voice => 
+                    voice.lang.includes('fil') || voice.name.includes('Filipino')
+                ) || voices[0];
+                
+                utterance.voice = filipinoVoice;
+                
+                synth.cancel(); // Cancel any ongoing speech
+                synth.speak(utterance);
+            } else {
+                console.log("Speech synthesis not supported");
+            }
+        }
+
+        // Table interaction logic
+        document.querySelectorAll('.issue-row').forEach(row => {
+            row.addEventListener('click', function() {
+                const issueType = this.getAttribute('data-issue');
+                const imageContainer = document.getElementById(issueType + 'Image');
+                
+                // Hide all other images first
+                document.querySelectorAll('.image-container').forEach(container => {
+                    container.style.display = 'none';
+                });
+                
+                // Show current image
+                imageContainer.style.display = 'block';
+                
+                // Add clicked animation class
+                this.classList.add('clicked');
+                
+                // Remove animation class after 2 seconds
+                setTimeout(() => {
+                    this.classList.remove('clicked');
+                }, 2000);
+                
+                // Speak the content of the row
+                const cells = this.querySelectorAll('td');
+                let spokenText = `Issue: ${cells[0].textContent}. `;
+                spokenText += `Legal Status: ${cells[1].textContent}. `;
+                spokenText += `Penalty: ${cells[2].textContent}. `;
+                spokenText += `Risk Factors: ${cells[3].textContent}.`;
+                
+                speakText(spokenText);
+            });
+        });
+
+        // Initial voice introduction
+        window.addEventListener('load', () => {
+            const introText = "Welcome to the Philippine Polygamy Law Guide. Click on any row to learn more and hear explanations.";
+            speakText(introText);
+        });
+    </script>
+</body>
+</html>
